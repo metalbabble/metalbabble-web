@@ -67,8 +67,9 @@ body::after {
 }
 
 @keyframes glow-pulse {
-  0%, 100% { text-shadow: 0 0 8px var(--amber), 0 0 20px var(--amber), 0 0 40px rgba(255,176,0,0.5); }
-  50%       { text-shadow: 0 0 16px var(--amber), 0 0 40px var(--amber), 0 0 80px rgba(255,176,0,0.6); }
+  /* 1px currentColor offset = consistent faux bold (VT323 has no bold weight) */
+  0%, 100% { text-shadow: 1px 0 0 currentColor, 0 0 8px var(--amber), 0 0 20px var(--amber), 0 0 40px rgba(255,176,0,0.5); }
+  50%       { text-shadow: 1px 0 0 currentColor, 0 0 16px var(--amber), 0 0 40px var(--amber), 0 0 80px rgba(255,176,0,0.6); }
 }
 
 @keyframes blink {
@@ -188,6 +189,12 @@ body.high-contrast .play-link {
   text-shadow: none;
 }
 
+/* keep the faux bold in high-contrast mode, minus the glow */
+body.high-contrast .site-title,
+body.high-contrast .section-header {
+  text-shadow: 1px 0 0 currentColor;
+}
+
 /* ── HEADER ── */
 header {
   text-align: center;
@@ -206,6 +213,7 @@ header {
 .site-title {
   font-family: 'VT323', monospace;
   font-size: clamp(3rem, 10vw, 6rem);
+  font-weight: normal;
   letter-spacing: 0.08em;
   color: white;
   animation: glow-pulse 3s ease-in-out infinite;
@@ -238,8 +246,10 @@ section {
 .section-header {
   font-family: 'VT323', monospace;
   font-size: clamp(1.6rem, 5vw, 2.2rem);
+  font-weight: normal;
   color: var(--amber);
-  text-shadow: 0 0 8px var(--amber), 0 0 16px rgba(255,176,0,0.3);
+  /* 1px currentColor offset = consistent faux bold (VT323 has no bold weight) */
+  text-shadow: 1px 0 0 currentColor, 0 0 8px var(--amber), 0 0 16px rgba(255,176,0,0.3);
   letter-spacing: 0.1em;
   margin-bottom: 1.25rem;
   padding-bottom: 0.4rem;
